@@ -126,8 +126,12 @@ Alur yang direncanakan:
 Hal yang harus ditangani:
 
 - Unggah file memakai endpoint unggah Moodle yang terpisah dari Web
-  Services biasa. Jalur ini belum teruji di SUNAN, jadi pengujian
-  pertama wajib di tugas latihan, bukan tugas asli.
+  Services biasa, dengan parameter token yang berbeda namanya dari
+  fungsi API biasa. Jalur ini sudah teruji berhasil 28 Desember 2026
+  lewat konektor unggah Muse, file uji kecil masuk ke area draft
+  SUNAN atas nama zaa tanpa mengumpulkan tugas apa pun. Yang belum
+  teruji adalah rangkaian penuhnya di dalam aplikasi, jadi pengujian
+  pertama tetap wajib di tugas latihan, bukan tugas asli.
 - Batas ukuran file, jumlah file, dan tipe file mengikuti pengaturan
   tiap tugas dari dosen. Aplikasi membaca aturan itu dan menolak file
   yang tidak sesuai sebelum unggah dimulai, dengan pesan yang jelas.
