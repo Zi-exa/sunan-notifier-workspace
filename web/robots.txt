@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zi-exa.github.io/sunan-notifier-workspace/sitemap.xml

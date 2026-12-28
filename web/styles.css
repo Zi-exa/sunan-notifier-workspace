@@ -197,3 +197,11 @@ footer a{color:#8db4ff}
   .m-push{width:240px}
   .btn-lg{font-size:17px}
 }
+
+/* FAQ */
+.faq{display:grid;gap:12px;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:10px 0 0;color:#33415c;font-size:14px}
+body.dark .faq details{background:#151F30;border-color:#1F356A}
+body.dark .faq p{color:#B7C7EA}
