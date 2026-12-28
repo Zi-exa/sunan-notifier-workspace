@@ -1,0 +1,159 @@
+# Rencana Fitur: Kerjakan Quiz Langsung di Aplikasi SUNAN Notifier
+
+Tanggal: 28 Desember 2026
+Status: rencana, belum dikerjakan
+
+## Tujuan
+
+Mahasiswa bisa mengerjakan quiz SUNAN UMK langsung di dalam aplikasi
+SUNAN Notifier, tanpa membuka web SUNAN di browser. Mahasiswa tetap
+menjawab sendiri, aplikasi hanya menjadi tampilan pengerjaan quiz,
+sama seperti aplikasi Moodle resmi.
+
+Di luar ruang lingkup, secara tegas:
+
+- Menjawab quiz secara otomatis, termasuk dengan AI.
+- Mengakali batas waktu, password attempt, atau aturan quiz lain.
+- Menyimpan atau membagikan soal dan jawaban quiz ke pengguna lain.
+
+## Bukti kelayakan
+
+Sudah terverifikasi 28 Desember 2026 dengan token service
+`moodle_mobile_app` yang sama dengan yang dipakai aplikasi sekarang.
+API SUNAN menyediakan 18 fungsi `mod_quiz`, termasuk semua yang
+dibutuhkan fitur ini:
+
+| Kebutuhan | Fungsi API |
+| --- | --- |
+| Daftar quiz per mata kuliah | `mod_quiz_get_quizzes_by_courses` |
+| Info akses dan aturan quiz | `mod_quiz_get_quiz_access_information` |
+| Attempt yang sudah pernah dikerjakan | `mod_quiz_get_user_attempts` |
+| Mulai attempt baru | `mod_quiz_start_attempt` |
+| Ambil soal per halaman | `mod_quiz_get_attempt_data` |
+| Simpan jawaban (autosave) | `mod_quiz_save_attempt` |
+| Submit attempt | `mod_quiz_process_attempt` |
+| Ringkasan sebelum submit | `mod_quiz_get_attempt_summary` |
+| Review hasil dan nilai | `mod_quiz_get_attempt_review`, `mod_quiz_get_user_best_grade` |
+
+Token Moodle pengguna sudah tersimpan di SecureStore HP sejak login
+(sesuai PRD), jadi aplikasi bisa memanggil API SUNAN langsung dari HP.
+Tidak perlu jalur baru lewat Supabase, dan jawaban quiz tidak melewati
+server SUNAN Notifier.
+
+Belum terverifikasi:
+
+- Bentuk data soal nyata dari quiz SUNAN, karena belum pernah memulai
+  attempt sungguhan. Ini hanya boleh diuji di quiz latihan.
+- Tipe soal apa saja yang benar benar dipakai dosen UMK.
+- Perilaku quiz berpassword, quiz dengan navigasi berurutan, dan quiz
+  yang mewajibkan browser khusus.
+
+## Ruang lingkup versi pertama
+
+Masuk:
+
+- Daftar quiz aktif dan akan datang dari semua mata kuliah, dengan
+  waktu buka, waktu tutup, batas waktu pengerjaan, dan jumlah attempt
+  yang sudah dipakai.
+- Layar persiapan sebelum mulai: aturan quiz, sisa attempt, dan
+  peringatan bahwa menekan mulai berarti attempt tercatat di SUNAN.
+- Pengerjaan soal pilihan ganda (satu dan banyak jawaban) dan benar
+  salah, satu soal per layar, dengan navigasi nomor soal.
+- Timer mundur sesuai batas quiz, autosave jawaban ke SUNAN setiap
+  jawaban berubah.
+- Layar ringkasan sebelum submit: soal yang belum dijawab ditandai.
+- Submit, lalu tampilkan nilai dan review bila dosen mengizinkannya.
+- Melanjutkan attempt yang belum selesai, misalnya aplikasi tertutup
+  di tengah pengerjaan.
+
+Tidak masuk versi pertama:
+
+- Tipe soal selain pilihan ganda dan benar salah. Bila quiz berisi
+  tipe soal lain, aplikasi menampilkan pemberitahuan dan tombol
+  membuka quiz di web SUNAN, sebelum attempt dimulai.
+- Upload file sebagai jawaban.
+- Mode offline penuh. Koneksi putus sesaat ditangani dengan antrean
+  autosave dan peringatan, bukan pengerjaan offline.
+
+## Alur layar
+
+1. Tab atau bagian Quiz: daftar quiz dikelompokkan Sedang Berlangsung,
+   Akan Datang, dan Selesai.
+2. Detail quiz: nama mata kuliah, jadwal, batas waktu, sisa attempt,
+   nilai terbaik bila ada, tombol Mulai atau Lanjutkan.
+3. Konfirmasi mulai: ringkasan aturan, tombol Mulai Attempt.
+4. Pengerjaan: timer di atas, soal, pilihan jawaban, tombol
+   Sebelumnya dan Berikutnya, peta nomor soal dengan tanda terjawab.
+5. Ringkasan: daftar nomor soal dan statusnya, tombol Submit.
+6. Hasil: nilai, status lulus bila ada, tombol review bila diizinkan.
+
+## Hal teknis yang harus ditangani
+
+- HTML soal: teks soal dan pilihan dari Moodle berbentuk HTML.
+  Perlu render aman termasuk gambar soal. Gambar di dalam soal
+  diambil dari `pluginfile.php` dan membutuhkan token, jadi URL
+  gambar harus disesuaikan sebelum ditampilkan.
+- Rumus matematika: Moodle bisa memakai MathJax atau TeX. Versi
+  pertama menampilkan apa adanya bila belum bisa dirender rapi.
+- Timer adalah milik server. Aplikasi menampilkan hitung mundur dari
+  waktu mulai attempt di server, dan saat waktu habis aplikasi
+  memicu submit otomatis seperti perilaku web SUNAN.
+- Autosave memakai `mod_quiz_save_attempt` dengan data jawaban per
+  slot soal. Jawaban terakhir yang tersimpan di server adalah yang
+  dinilai, jadi kegagalan autosave harus terlihat jelas oleh
+  mahasiswa, bukan diam diam.
+- Navigasi berurutan: sebagian quiz melarang kembali ke soal
+  sebelumnya. Aplikasi harus menghormati aturan itu dari data attempt.
+- Password attempt: bila quiz memakai password, aplikasi meminta
+  password itu sebelum mulai, sama seperti di web.
+- Token kedaluwarsa di tengah attempt: aplikasi meminta login ulang
+  tanpa menghilangkan attempt yang sedang berjalan di server.
+
+## Risiko dan mitigasi
+
+| Risiko | Mitigasi |
+| --- | --- |
+| Attempt terbuang karena bug aplikasi | Uji hanya di quiz latihan, layar konfirmasi sebelum mulai, autosave terlihat statusnya |
+| Jawaban tidak tersimpan karena koneksi | Antrean autosave, indikator tersimpan atau gagal, submit diblokir bila masih ada jawaban belum tersimpan |
+| Tipe soal tidak didukung muncul di tengah quiz | Cek tipe soal quiz sebelum attempt dimulai lewat `mod_quiz_get_quiz_required_qtypes`, arahkan ke web bila ada yang belum didukung |
+| Dosen atau kampus keberatan | Fitur hanya menampilkan quiz milik akun mahasiswa itu sendiri, tidak mengubah aturan quiz apa pun |
+| Soal bocor lewat aplikasi | Aplikasi tidak menyimpan soal sesudah attempt selesai dan tidak menyediakan tombol bagikan soal |
+
+## Pengujian
+
+Pengujian attempt sungguhan hanya di quiz latihan yang tidak dinilai.
+Pilihan sumber quiz latihan, urut dari yang paling aman:
+
+1. Minta dosen atau admin SUNAN membuatkan quiz dummy untuk pengujian.
+2. Quiz latihan yang memang disediakan mata kuliah untuk latihan.
+3. Course atau quiz yang dibuat khusus bila akun punya hak membuat.
+
+Skenario uji minimum:
+
+- Mulai attempt, jawab sebagian, tutup aplikasi, buka lagi, attempt
+  bisa dilanjutkan dengan jawaban utuh.
+- Matikan koneksi saat menjawab, nyalakan lagi, autosave terkirim.
+- Biarkan timer habis, attempt tersubmit otomatis.
+- Submit manual, nilai di aplikasi sama dengan nilai di web SUNAN.
+- Quiz berpassword dan quiz navigasi berurutan berperilaku sama
+  seperti di web.
+
+## Tahapan dan perkiraan waktu
+
+Perkiraan kasar, bukan janji:
+
+1. Daftar quiz dan detail quiz, hanya baca, tanpa memulai attempt.
+   Sekitar 1 sampai 2 hari. Tahap ini aman diuji di akun asli.
+2. Pengerjaan pilihan ganda dan benar salah, timer, autosave,
+   ringkasan, submit. Sekitar 3 sampai 5 hari, termasuk pengujian di
+   quiz latihan.
+3. Hasil, review, lanjutkan attempt, penanganan error dan koneksi.
+   Sekitar 2 sampai 3 hari.
+
+## Keputusan yang perlu diambil zaa
+
+1. Sumber quiz latihan untuk pengujian tahap 2.
+2. Apakah fitur ini untuk semua pengguna SUNAN Notifier sejak awal,
+   atau uji terbatas dulu ke beberapa pengguna.
+3. Apakah daftar quiz masuk tab baru, atau menyatu dengan daftar
+   tugas yang sudah ada.
