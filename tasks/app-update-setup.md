@@ -110,14 +110,15 @@ Channel build yang sudah disiapkan:
 - `preview`
 - `production`
 
-Contoh publish patch kecil:
+Pretest Tugas memakai runtime Android tersendiri. Paket preview mengabaikan manifest APK production. Instal APK preview baru untuk perubahan native sebelum memperbarui JavaScript. Untuk patch yang sudah disetujui, pilih profil build sekaligus branch pada terminal khusus preview. Tutup terminal tersebut setelah selesai.
 
 ```powershell
 cd mobile
+$env:EAS_BUILD_PROFILE = "preview"
 npx eas update --branch preview --message "Perbaikan UI kecil"
 ```
 
-Atau untuk produksi:
+Untuk rilis produksi yang terpisah, buka terminal baru tanpa variabel profil preview.
 
 ```powershell
 cd mobile

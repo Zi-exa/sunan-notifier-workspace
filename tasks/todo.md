@@ -379,3 +379,19 @@
 ### Review
 
 - Menunggu audit data profil dan implementasi.
+
+## 2026-12-28 — Pretest kuis dan pengumpulan di tab Tugas
+
+- [x] Pisahkan preview berdasarkan profil build dan identitas native, termasuk pemeriksaan update APK.
+- [x] Hubungkan daftar dan detail Tugas ke Moodle langsung di HP, tanpa perubahan backend.
+- [x] Terapkan pemeriksaan aturan, attempt, autosave, timer, ringkasan, submit dan hasil sesuai izin.
+- [x] Terapkan draft teks/dokumen, validasi, konfirmasi dan bukti dari status Moodle.
+- [x] Uji alur dari detail dengan mock, lint, typecheck, bundel kedua varian dan catat batas verifikasi.
+
+### Review lokal
+
+- Cabang lokal `pretest/tugas-sunan`. Mobile `d9cb615` memisahkan profil, lalu `57eb74d` menambahkan alur, integrasi dan tes. Backend dan rilis publik tetap seperti semula.
+- `npm run test:preview` lulus 29/29. Tes memakai tab Tugas dan detail React dengan transport, pemilih berkas serta lingkungan native tiruan. Typecheck, lint, tes kebijakan notifikasi lokal dan pemeriksaan whitespace lulus.
+- Prebuild Android terverifikasi untuk kedua profil. Pemeriksaan modul menunjukkan pemilih dokumen hanya di preview. `npm run check:preview-bundles` memverifikasi enam jalur tulis hanya ada di Hermes preview (5.944.459 byte), tidak ada di Hermes production (5.652.356 byte).
+- Gradle 8.14.3 menjalankan 28 task lalu berhenti saat konfigurasi `:app` dengan `SDK location not found`. Komputer cloud belum memiliki Android SDK 36, Build Tools 36.0.0, NDK 27.1.12297006 atau emulator. Belum ada APK atau uji perangkat.
+- Pengujian nyata masih menunggu kuis dan tugas latihan, akun uji resmi dan login aman di perangkat. Ikuti [daftar uji pretest](pretest-tugas.md). Tidak ada attempt, unggahan, submit, notifikasi, push Git atau deployment nyata.

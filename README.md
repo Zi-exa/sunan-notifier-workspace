@@ -213,6 +213,8 @@ npx supabase db query --linked "select jenis_notifikasi, jadwal_kirim, coba_lagi
 
 ## Build Android
 
+Untuk [pretest kuis dan pengumpulan tugas](tasks/pretest-tugas.md), jalankan `npm run build:local:apk:preview` dari `mobile`. Perintah `build:local:apk` memakai profil production.
+
 ### Build APK dengan EAS
 
 Build APK produksi untuk distribusi manual:

@@ -30,25 +30,19 @@ Jalur ini paling cocok untuk testing di HP Android tanpa Expo Go.
 cd D:\Belajar\sunan notifier\mobile
 ```
 
-2. Generate native Android dengan package `preview`:
+2. Buat APK pretest dalam satu perintah. Skrip ini menjalankan clean prebuild dan Gradle dengan profil `preview` yang sama. Simpan dulu perubahan manual pada direktori Android dan atur `ANDROID_HOME` sebelum menjalankan skrip.
 
 ```powershell
-npm run prebuild:android:preview
+npm run build:local:apk:preview
 ```
 
-3. Build APK release lokal:
-
-```powershell
-npm run build:local:apk
-```
-
-4. Hasil APK ada di:
+3. Periksa hasil APK di direktori berikut.
 
 ```text
 mobile\android\app\build\outputs\apk\release\app-release.apk
 ```
 
-5. Install ke device:
+4. Instal ke perangkat pengujian.
 
 ```powershell
 adb install -r .\android\app\build\outputs\apk\release\app-release.apk
@@ -64,7 +58,7 @@ Artinya, untuk kebutuhan:
 - kirim APK ke tester internal
 - menghindari Expo Go
 
-jalur `prebuild:android:preview` + `build:local:apk` sudah cukup.
+gunakan `npm run build:local:apk:preview`. Perintah `build:local:apk` memilih production dan akan mengganti hasil prebuild preview. Lihat [panduan pretest Tugas](pretest-tugas.md).
 
 ## Jalur Production AAB Lokal
 
@@ -104,7 +98,8 @@ Di `mobile/package.json` sekarang tersedia:
 - `npm run prebuild:android:clean`
 - `npm run prebuild:android:preview`
 - `npm run prebuild:android:production`
-- `npm run build:local:apk`
+- `npm run build:local:apk:preview`
+- `npm run build:local:apk` (production)
 - `npm run build:local:aab`
 
 ## Referensi Resmi Expo
