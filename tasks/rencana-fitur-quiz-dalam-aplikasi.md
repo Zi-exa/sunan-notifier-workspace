@@ -77,10 +77,16 @@ Tidak masuk versi pertama:
 
 ## Alur layar
 
-1. Tab atau bagian Quiz: daftar quiz dikelompokkan Sedang Berlangsung,
-   Akan Datang, dan Selesai.
-2. Detail quiz: nama mata kuliah, jadwal, batas waktu, sisa attempt,
-   nilai terbaik bila ada, tombol Mulai atau Lanjutkan.
+1. Quiz tetap satu kelompok dengan tugas di tab Tugas, seperti
+   sekarang. Tidak ada tab baru dan tidak ada daftar quiz terpisah.
+   Keputusan zaa 28 Desember 2026.
+2. Detail quiz memakai halaman detail tugas yang sudah ada. Tombol
+   "Buka Kuis di SUNAN" diganti menjadi tombol mengerjakan kuis di
+   dalam aplikasi, dengan label mengikuti keadaan: Kerjakan Kuis,
+   Lanjutkan Kuis, atau Lihat Hasil. Di build rilis selama masa
+   pretest, tombol lama tetap tampil karena fitur belum dirilis.
+   Tombol membuka web SUNAN hanya muncul sebagai jalan keluar bila
+   tipe soal quiz belum didukung aplikasi.
 3. Konfirmasi mulai: ringkasan aturan, tombol Mulai Attempt.
 4. Pengerjaan: timer di atas, soal, pilihan jawaban, tombol
    Sebelumnya dan Berikutnya, peta nomor soal dengan tanda terjawab.
@@ -205,5 +211,6 @@ Update otomatis build pretest, terverifikasi dari kode mobile:
 1. Sumber quiz latihan untuk pengujian tahap 2.
 2. Siapa saja tester build pretest selain zaa. Fitur ini tidak masuk
    build rilis selama masa pretest, sesuai keputusan di atas.
-3. Apakah daftar quiz masuk tab baru, atau menyatu dengan daftar
-   tugas yang sudah ada.
+3. Selesai diputuskan: quiz menyatu dengan daftar tugas, tombol
+   "Buka Kuis di SUNAN" di detail tugas diganti tombol mengerjakan
+   kuis di dalam aplikasi.
