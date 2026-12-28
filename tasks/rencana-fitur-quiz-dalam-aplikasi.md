@@ -1,4 +1,4 @@
-# Rencana Fitur: Kerjakan Quiz Langsung di Aplikasi SUNAN Notifier
+# Rencana Fitur: Kerjakan Quiz dan Kumpulkan Tugas Langsung di Aplikasi SUNAN Notifier
 
 Tanggal: 28 Desember 2026
 Status: rencana, belum dikerjakan
@@ -9,6 +9,12 @@ Mahasiswa bisa mengerjakan quiz SUNAN UMK langsung di dalam aplikasi
 SUNAN Notifier, tanpa membuka web SUNAN di browser. Mahasiswa tetap
 menjawab sendiri, aplikasi hanya menjadi tampilan pengerjaan quiz,
 sama seperti aplikasi Moodle resmi.
+
+Keputusan tambahan zaa 28 Desember 2026: untuk tugas biasa yang bukan
+quiz, tombol "Buka Tugas di SUNAN" juga diganti menjadi pengumpulan
+tugas langsung di dalam aplikasi. Jadi satu halaman detail tugas
+melayani dua aksi, mengerjakan kuis untuk aktivitas quiz dan
+mengumpulkan tugas untuk aktivitas assignment.
 
 Di luar ruang lingkup, secara tegas:
 
@@ -92,6 +98,53 @@ Tidak masuk versi pertama:
    Sebelumnya dan Berikutnya, peta nomor soal dengan tanda terjawab.
 5. Ringkasan: daftar nomor soal dan statusnya, tombol Submit.
 6. Hasil: nilai, status lulus bila ada, tombol review bila diizinkan.
+
+## Pengumpulan tugas biasa di dalam aplikasi
+
+Bukti kelayakan, terverifikasi 28 Desember 2026 dari daftar fungsi API
+SUNAN: tersedia `mod_assign_get_submission_status`,
+`mod_assign_save_submission`, `mod_assign_submit_for_grading`, dan
+`mod_assign_get_grades`. Aplikasi sekarang juga sudah membaca status
+pengumpulan untuk menampilkan status tugas.
+
+Alur yang direncanakan:
+
+1. Halaman detail tugas menampilkan status pengumpulan, deadline,
+   sisa waktu, dan file yang sudah terkumpul bila ada.
+2. Tombol utama menjadi Kumpulkan Tugas, atau Ubah Pengumpulan bila
+   sudah ada draft dan dosen masih mengizinkan perubahan.
+3. Mahasiswa memilih file dari HP, dan mengisi teks online bila tipe
+   pengumpulan itu diaktifkan dosen untuk tugas tersebut.
+4. Aplikasi mengunggah file ke area draft SUNAN, lalu menyimpan
+   pengumpulan sebagai draft.
+5. Mahasiswa menekan Kirim untuk Dinilai, aplikasi meminta konfirmasi
+   yang jelas karena sesudah terkirim pengumpulan bisa terkunci,
+   tergantung pengaturan dosen.
+6. Sesudah terkirim, aplikasi menampilkan bukti status terkumpul,
+   waktu pengiriman, dan nilai serta umpan balik bila sudah tersedia.
+
+Hal yang harus ditangani:
+
+- Unggah file memakai endpoint unggah Moodle yang terpisah dari Web
+  Services biasa. Jalur ini belum teruji di SUNAN, jadi pengujian
+  pertama wajib di tugas latihan, bukan tugas asli.
+- Batas ukuran file, jumlah file, dan tipe file mengikuti pengaturan
+  tiap tugas dari dosen. Aplikasi membaca aturan itu dan menolak file
+  yang tidak sesuai sebelum unggah dimulai, dengan pesan yang jelas.
+- Sebagian tugas memakai pernyataan kejujuran yang wajib dicentang
+  sebelum kirim. Aplikasi harus menampilkannya apa adanya.
+- Tugas kelompok, pengumpulan yang sudah terkunci, dan tugas yang
+  sudah lewat deadline mengikuti status dari SUNAN, aplikasi tidak
+  membuka jalan pintas apa pun.
+- Memilih file dari HP membutuhkan library pemilih dokumen yang
+  belum ada di aplikasi sekarang. Itu perubahan native, artinya
+  build pretest perlu APK preview baru sekali, sesudah itu update
+  JavaScript berikutnya tetap bisa lewat EAS Update channel preview.
+
+Perkiraan kasar tambahan waktu untuk pengumpulan tugas: 3 sampai 5
+hari, termasuk pengujian unggah di tugas latihan. Tahap ini bisa
+dikerjakan sesudah atau sebelum pengerjaan quiz, karena jalurnya
+terpisah.
 
 ## Hal teknis yang harus ditangani
 
