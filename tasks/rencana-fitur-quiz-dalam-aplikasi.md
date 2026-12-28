@@ -150,10 +150,39 @@ Perkiraan kasar, bukan janji:
 3. Hasil, review, lanjutkan attempt, penanganan error dan koneksi.
    Sekitar 2 sampai 3 hari.
 
+## Build pretest dibedakan dari build rilis
+
+Keputusan zaa 28 Desember 2026: selama masa pretest, fitur quiz hanya
+ada di build pengujian, bukan di build rilis yang dipakai pengguna
+umum. Fondasinya sudah ada di project:
+
+| | Build pretest | Build rilis |
+| --- | --- | --- |
+| Package Android | `id.umk.sunannotifier.preview` | `id.umk.sunannotifier` |
+| Cara build lokal | `npm run prebuild:android:preview` | `npm run prebuild:android:production` |
+| Channel update | `preview` | `production` |
+| Pengguna | zaa dan tester yang dipilih | semua pengguna |
+
+Karena package-nya berbeda, build pretest dan build rilis bisa
+terpasang berdampingan di HP yang sama tanpa saling menimpa, dan data
+loginnya terpisah.
+
+Aturan selama pretest:
+
+- Fitur quiz hanya diaktifkan di build preview, memakai penanda
+  varian build, bukan sekadar disembunyikan di tampilan.
+- APK pretest tidak diupload ke repo rilis publik dan tidak masuk
+  manifest update yang dibaca aplikasi rilis.
+- Patch lewat EAS Update untuk pretest hanya diterbitkan ke branch
+  `preview`, tidak pernah ke `production`.
+- Fitur baru dipindah ke build rilis hanya sesudah lulus skenario uji
+  di quiz latihan dan zaa memutuskan rilis. Perpindahan itu berupa
+  rilis versi baru seperti biasa, bukan menyalakan penanda dari jauh.
+
 ## Keputusan yang perlu diambil zaa
 
 1. Sumber quiz latihan untuk pengujian tahap 2.
-2. Apakah fitur ini untuk semua pengguna SUNAN Notifier sejak awal,
-   atau uji terbatas dulu ke beberapa pengguna.
+2. Siapa saja tester build pretest selain zaa. Fitur ini tidak masuk
+   build rilis selama masa pretest, sesuai keputusan di atas.
 3. Apakah daftar quiz masuk tab baru, atau menyatu dengan daftar
    tugas yang sudah ada.
