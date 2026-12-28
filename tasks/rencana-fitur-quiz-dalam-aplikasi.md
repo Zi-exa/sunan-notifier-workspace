@@ -179,6 +179,27 @@ Aturan selama pretest:
   di quiz latihan dan zaa memutuskan rilis. Perpindahan itu berupa
   rilis versi baru seperti biasa, bukan menyalakan penanda dari jauh.
 
+Update otomatis build pretest, terverifikasi dari kode mobile:
+
+- Perubahan JavaScript dan tampilan: otomatis terdeteksi lewat EAS
+  Update channel `preview`. Aplikasi mengecek saat dibuka, mengunduh
+  di latar belakang, lalu menawarkan tombol Update sekarang untuk
+  memuat ulang. Syaratnya patch diterbitkan ke branch `preview` dan
+  runtime version tidak berubah.
+- Perubahan native, misalnya library baru atau izin Android baru:
+  tidak bisa lewat EAS Update, harus build APK preview baru dan
+  dipasang manual, atau lewat manifest update khusus preview.
+- Jebakan yang harus dihindari: manifest update APK yang sekarang
+  menunjuk ke rilis production. Build preview tidak boleh membaca
+  manifest itu, karena prompt update akan menawarkan APK production
+  yang package-nya berbeda. Build preview harus memakai manifest
+  khusus preview, atau pemeriksaan manifest dimatikan di varian
+  preview dan hanya mengandalkan EAS Update.
+- Catatan script: `npm run build:local:apk` saat ini menjalankan
+  prebuild production, bukan preview. Build APK pretest lokal harus
+  memakai `npm run prebuild:android:preview` lalu Gradle release
+  secara manual, atau script khusus preview ditambahkan.
+
 ## Keputusan yang perlu diambil zaa
 
 1. Sumber quiz latihan untuk pengujian tahap 2.
